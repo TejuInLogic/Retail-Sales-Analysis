@@ -1,215 +1,176 @@
-# Airlines-Dashboard
-
-### Dashboard Link : https://app.powerbi.com/groups/me/reports/384d017e-e935-44dc-9e7d-1626c1a36de1/ReportSection
+# Retail-Sales-Analysis-PowerBI
 
 ## Problem Statement
 
-This dashboard helps the airlines understand their customers better. It helps the airlines know if their customers are satisfied with their services. Through different ratings, they get to know their improvement area, & thus they can improve their services by identifying these area. It also lets them know the average delay & departure time, thus since by using this dashboard they have identified this problem, they can further work on factors responsible for these unwanted delays.
+This dashboard helps **ElectroHub** — a multi-category retail store — understand their sales performance better. It enables the business to identify top and bottom performing products across categories like Electronics, Footwear, Clothing, Home Appliances, Accessories, Kitchenware, Bags, and Personal Care. Through sales trends over time (daily, monthly, quarterly, annually), the store can pinpoint periods of high and low performance and plan accordingly.
 
-Since, number of neutral/dissatisfied customers (almost 57 %) are more than satisfied customers (around 43 %), thus in all they must work on improving their services. 
+The dashboard also allows users to compare sales, profit, and quantity sold between any two custom time periods, helping the management make data-driven decisions. With insights into discount categories and promotions (Summer Sale, Festive Diwali, New Year Special, Weekend Flash Sale, Clearance Sale), the store can evaluate the effectiveness of their promotional strategies.
 
-Also since average delay in arrival & departure both is 15 minutes, thus they must try to reduce it.
+Since the dataset covers orders from **2020 to 2024** with a total of **3,510 orders**, tracking trends across this period will help identify growth opportunities and areas requiring improvement.
 
 
-### Steps followed 
+### Steps followed
 
-- Step 1 : Load data into Power BI Desktop, dataset is a csv file.
-- Step 2 : Open power query editor & in view tab under Data preview section, check "column distribution", "column quality" & "column profile" options.
-- Step 3 : Also since by default, profile will be opened only for 1000 rows so you need to select "column profiling based on entire dataset".
-- Step 4 : It was observed that in none of the columns errors & empty values were present except column named "Arrival Delay".
-- Step 5 : For calculating average delay time, null values were not taken into account as only less than 1% values are null in this column(i.e column named "Arrival Delay") 
-- Step 6 : In the report view, under the view tab, theme was selected.
-- Step 7 : Since the data contains various ratings, thus in order to represent ratings, a new visual was added using the three ellipses in the visualizations pane in report view. 
-- Step 8 : Visual filters (Slicers) were added for four fields named "Class", "Customer Type", "Gate Location" & "Type of travel".
-- Step 9 : Two card visuals were added to the canvas, one representing average departure delay in minutes & other representing average arrival delay in minutes.
-           Using visual level filter from the filters pane, basic filtering was used & null values were unselected for consideration into average calculation.
-           
-           Although, by default, while calculating average, blank values are ignored.
-- Step 10 : A bar chart was also added to the report design area representing the number of satisfied & neutral/unsatisfied customers. While creating this visual, field named "Gender" was also added to the Legends bucket, thus number of customers are also seggregated according the gender. 
-- Step 11 : Ratings Visual was used to represent different ratings mentioned below,
+- **Step 1** : Load data into Power BI Desktop. The dataset is an Excel file (`Store_Data.xlsx`) containing four sheets — `Dim Customers`, `Dim Product`, `Dim Promotion`, and `Sheet3` (Fact/Orders table).
 
-  (a) Baggage Handling
+- **Step 2** : Open Power Query Editor and under the View tab, enable **"Column Distribution"**, **"Column Quality"**, and **"Column Profile"** options under the Data Preview section.
 
-  (b) Check-in Services
-  
-  (c) Cleanliness
-  
-  (d) Ease of online booking
-  
-  (e) Food & Drink
-  
-  (f) In-flight Entertainment
+- **Step 3** : Since by default, column profiling is limited to 1000 rows, change it to **"Column profiling based on entire dataset"** to get accurate quality checks.
 
-  (g) In-flight Service
-  
-  (h) In-flight wifi service
-  
-  (i) Leg Room service
-  
-  (j) On-board service
-  
-  (k) Online boarding
-  
-  (l) Seat comfort
-  
-  (m) Departure & arrival time convenience
-  
-In our dataset, Some parameters were assigned value 0, representing those parameters are not applicable for some customers.
+- **Step 4** : It was observed that columns like `Discount Value` and `Net Sales` had null values in the raw data. These were computed using DAX measures and calculated columns rather than relying on pre-filled data.
 
-All these values have been ignored while calculating average rating for each of the parameters mentioned above.
+- **Step 5** : Relationships were established in the data model:
+  - `Sheet3[CustomerID]` → `Dim Customers[Customer ID]`
+  - `Sheet3[Product ID]` → `Dim Product[ProductID]`
+  - `Sheet3[PromotionID]` → `Dim Promotion[PromotionID]`
 
-- Step 12 : In the report view, under the insert tab, two text boxes were added to the canvas, in one of them name of the airlines was mentioned & in the other one company's tagline was written.
-- Step 13 : In the report view, under the insert tab, using shapes option from elements group a rectangle was inserted & similarly using image option company's logo was added to the report design area. 
-- Step 14 : Calculated column was created in which, customers were grouped into various age groups.
+- **Step 6** : In the report view, under the View tab, a suitable **theme** was selected to maintain a consistent visual style.
 
-for creating new column following DAX expression was written;
-       
-        Age Group = 
-        
-        if(airline_passenger_satisfaction[Age]<=25, "0-25 (25 included)",
-        
-        if(airline_passenger_satisfaction[Age]<=50, "25-50 (50 included)",
-        
-        if(airline_passenger_satisfaction[Age]<=75, "50-75 (75 included)",
-        
-        "75-100 (100 included)")))
-        
-Snap of new calculated column ,
+- **Step 7** : **Visual Filters (Slicers)** were added for the following fields:
+  - Product
+  - Date
+  - Customer ID
+  - Promotion Categories
 
-![Snap_1](https://user-images.githubusercontent.com/102996550/174089602-ab834a6b-62ce-4b62-8922-a1d241ec240e.jpg)
+- **Step 8** : A **bar/column chart** was added to show **Top/Bottom 5 Products by Sales, Profit, and Quantity Sold**, using a What-If parameter or ranking measure with `RANKX` DAX function.
 
-        
-- Step 15 : New measure was created to find total count of customers.
+- **Step 9** : A **line chart** was created to show **Sales Trends over Time** — with drill-down capability across Daily → Monthly → Quarterly → Annually views.
 
-Following DAX expression was written for the same,
-        
-        Count of Customers = COUNT(airline_passenger_satisfaction[ID])
-        
-A card visual was used to represent count of customers.
+- **Step 10** : A **scatter chart** was added to represent the **relationship between Sales and Profit**, with each data point representing a product, allowing visual correlation analysis.
 
-![Snap_Count](https://user-images.githubusercontent.com/102996550/174090154-424dc1a4-3ff7-41f8-9617-17a2fb205825.jpg)
+- **Step 11** : A **Period Comparison** visual was implemented allowing users to select any two date ranges and compare Sales / Profit / Quantity Sold side by side. This was achieved using two date slicers bound to separate measure groups.
 
-        
- - Step 16 : New measure was created to find  % of customers,
- 
- Following DAX expression was written to find % of customers,
- 
-         % Customers = (DIVIDE(airline_passenger_satisfaction[Count of Customers], 129880)*100)
- 
- A card visual was used to represent this perecntage.
- 
- Snap of % of customers who preferred business class
- 
- ![Snap_Percentage](https://user-images.githubusercontent.com/102996550/174090653-da02feb4-4775-4a95-affb-a211ca985d07.jpg)
+- **Step 12** : A **card visual** was added to display the **Total Number of Orders**.
 
- 
- - Step 17 : New measure was created to calculate total distance travelled by flights & a card visual was used to represent total distance.
- 
- Following DAX expression was written to find total distance,
- 
-         Total Distance Travelled = SUM(airline_passenger_satisfaction[Flight Distance])
-    
- A card visual was used to represent this total distance.
- 
- 
- ![Snap_3](https://user-images.githubusercontent.com/102996550/174091618-bf770d6c-34c6-44d4-9f5e-49583a6d5f68.jpg)
- 
- - Step 18 : The report was then published to Power BI Service.
- 
- 
-![Publish_Message](https://user-images.githubusercontent.com/102996550/174094520-3a845196-97e6-4d44-8760-34a64abc3e77.jpg)
+- **Step 13** : A **table/matrix visual** was created to show **order-level details** (Sales, Profit, Discount, Net Sales, and all fields) with filter capability by Product, Date, Customer ID, and Promotion Category.
+
+- **Step 14** : A **map visual** was added to display **Sales by City**, leveraging the `City` and `State` fields from the `Dim Customers` table.
+
+- **Step 15** : A **bar chart or card visual** was used to show the **Average Discount offered in each Discount/Promotion Category** (Summer Sale: 20% off, Festive Diwali: 10% off, New Year Special: Buy 1 Get 1 Free, Weekend Flash Sale: 50% off, Clearance Sale: 70% off).
+
+- **Step 16** : The following **DAX Calculated Columns** were created:
+
+  For **Discount Value**:
+  ```
+  Discount Value = Sheet3[Total Sales] * Sheet3[Discount Percentage] / 100
+  ```
+
+  For **Net Sales**:
+  ```
+  Net Sales = Sheet3[Total Sales] - Sheet3[Discount Value]
+  ```
+
+  For **Profit** (assuming cost-based margin):
+  ```
+  Profit = Sheet3[Net Sales] - (Sheet3[Units Sold] * RELATED(Dim Product[Price (INR)]) * 0.6)
+  ```
+
+- **Step 17** : The following **DAX Measures** were created:
+
+  **Total Orders:**
+  ```
+  Total Orders = COUNTROWS(Sheet3)
+  ```
+
+  **Total Sales:**
+  ```
+  Total Sales = SUM(Sheet3[Total Sales])
+  ```
+
+  **Total Net Sales:**
+  ```
+  Total Net Sales = SUM(Sheet3[Net Sales])
+  ```
+
+  **Average Discount %:**
+  ```
+  Avg Discount % = AVERAGE(Sheet3[Discount Percentage])
+  ```
+
+  **Sales Period A & Sales Period B** (for period comparison):
+  ```
+  Sales Period A = CALCULATE([Total Sales], 'Period A Filter')
+  Sales Period B = CALCULATE([Total Sales], 'Period B Filter')
+  ```
+
+- **Step 18** : In the report view, under the Insert tab, **text boxes** were added for the store name **"ElectroHub"** and a tagline. A company **logo** and decorative **shapes** were also added using the Elements group.
+
+- **Step 19** : The report was then published to **Power BI Service**.
+
+---
 
 # Snapshot of Dashboard (Power BI Service)
 
-![dashboard_snapo](https://user-images.githubusercontent.com/102996550/174096257-11f1aae5-203d-44fc-bfca-25d37faf3237.jpg)
-
- 
- # Report Snapshot (Power BI DESKTOP)
-
- 
-![Dashboard_upload](https://user-images.githubusercontent.com/102996550/174074051-4f08287a-0568-4fdf-8ac9-6762e0d8fa94.jpg)
+<img width="1920" height="1020" alt="Image" src="https://github.com/user-attachments/assets/49556e24-79a9-464a-be51-cade03684c8e" />
 
 # Insights
 
-A single page report was created on Power BI Desktop & it was then published to Power BI Service.
+A multi-page report was created on Power BI Desktop and published to Power BI Service.
 
-Following inferences can be drawn from the dashboard;
+The following inferences can be drawn from the dashboard:
 
-### [1] Total Number of Customers = 129880
+### [1] Total Number of Orders = 3,510
 
-   Number of satisfied Customers (Male) = 28159 (21.68 %)
+The dataset spans orders from **January 2020 to January 2024**, covering 50 unique customers across major Indian cities including Mumbai, Delhi, Bangalore, Hyderabad, Chennai, Pune, Kolkata, and more.
 
-   Number of satisfied Customers (Female) = 28269 (21.76 %)
+### [2] Product Categories
 
-   Number of neutral/unsatisfied customers (Male) = 35822 (27.58 %)
+The store carries products across **8 categories**:
 
-   Number of neutral/unsatisfied customers (Female) = 37630 (28.97 %)
+| Category | Example Products |
+|---|---|
+| Electronics | Apple iPhone 14, Samsung Galaxy S21, HP Pavilion Laptop |
+| Footwear | Nike Running Shoes, Adidas Sneakers, Puma Sports Shoes |
+| Clothing | Levi's Denim Jeans, Raymond Suit, FabIndia Kurta |
+| Home Appliances | LG Washing Machine, Philips Air Fryer, Bajaj Mixer Grinder |
+| Accessories | Fossil Smartwatch, Titan Wrist Watch |
+| Kitchenware | Tupperware Lunch Box, Borosil Glass Set, Milton Thermos Flask |
+| Bags | *(filtered via slicers)* |
+| Personal Care | *(filtered via slicers)* |
+
+### [3] Promotion Categories & Discounts
+
+| Promotion | Coupon Code | Discount Type |
+|---|---|---|
+| Summer Sale | SUMMER21 | 20% off |
+| Festive Diwali | FESTIVE2022 | 10% off |
+| New Year Special | NEWYEAR22 | Buy 1 Get 1 Free |
+| Weekend Flash Sale | FLASH50 | 50% off |
+| Clearance Sale | CLEARANCE23 | 70% off |
+
+Average discount percentages will vary by promotion category and can be filtered dynamically using the slicer.
+
+### [4] Sales Trends
+
+Sales trends are visualized across four time granularities — **daily, monthly, quarterly, and annually** — with drill-through capability. Users can identify seasonal spikes (e.g., during Festive Diwali or New Year promotions) and troughs to plan inventory and marketing accordingly.
+
+### [5] Top / Bottom Products
+
+Using ranking measures powered by `RANKX`, the dashboard surfaces the **Top 5 and Bottom 5 products** by:
+- **Sales** — highlights best and worst revenue generators
+- **Profit** — identifies most and least profitable items
+- **Quantity Sold** — shows volume leaders and laggards
+
+# Snapshot
+
+<img width="1920" height="1020" alt="Image" src="https://github.com/user-attachments/assets/43c941fc-7579-4755-b57a-529b41b3a6c4" />
 
 
-           thus, higher number of customers are neutral/unsatisfied.
-           
-### [2] Average Ratings
+### [6] Sales by City
 
-    a) Baggage Handling - 3.63/5
-    b) Check-in Service - 3.31/5
-    c) Cleanliness - 3.29/5
-    d) Ease of online booking - 2.88/5
-    e) Food & Drink - 3.21/5
-    f) In-flight Entertainment - 3.36/5
-    g) In-flight service - 3.64/5
-    h) In-flight Wifi service - 2.81/5
-    i) Leg room service - 3.37/5
-    j) On-board service - 3.38/5
-    k) Online boarding - 3.33/5
-    l) Seat comfort - 3.44/5
-    m) Departure & arrival convenience - 3.22/5
-  
-  while calculating average rating, null values have been ignored as they were not relevant for some customers. 
-  
-  These ratings will change if different visual filters will be applied.  
-  
-  ### [3] Average Delay 
-  
-      a) Average delay in arrival(minutes) - 15.09
-      b) Average delay in departure(minutes) - 14.71
-Average delay will change if different visual filters will be applied.
+The map visual shows geographic distribution of sales across Indian cities, helping identify high-value markets and underperforming regions.
 
- ### [4] Some other insights
- 
- ### Class
- 
- 1.1) 47.87 % customers travelled by Business class.
- 
- 1.2) 44.89 % customers travelled by Economy class.
- 
- 1.3) 7.25 % customers travelled by Economy plus class.
- 
-         thus, maximum customers travelled by Business class.
- 
- ### Age Group
- 
- 2.1)  21.69 % customers belong to '0-25' age group.
- 
- 2.2)  52.44 % customers belong to '25-50' age group.
- 
- 2.3)  25.57 % customers belong to '50-75' age group.
- 
- 2.4)  0.31 % customers belong to '75-100' age group.
- 
-         thus, maximum customers belong to '25-50' age group.
-         
-### Customer Type
+### [7] Period Comparison
 
-3.1) 18.31 % customers have customer type 'First time'.
+Users can select **any two custom time periods** using date slicers and compare performance across Sales, Profit, and Quantity Sold simultaneously — enabling quick year-over-year, quarter-over-quarter, or campaign-over-campaign comparisons.
 
-3.2) 81.69 % customers have customer type 'returning'.
-       
-       thus, more customers have customer type 'returning'.
+# Snapshot
+<img width="1920" height="1020" alt="Image" src="https://github.com/user-attachments/assets/57a5dd61-3c34-4a3f-b3ed-728f81506635" />
 
-### Type of travel
 
-4.1) 69.06 % customers have travel type 'Business'.
+### [8] Order-Level Detail Table
 
-4.2) 30.94 % customers have travel type 'Personal'.
+A detailed table allows drill-down into every individual order with filters by Product, Date, Customer ID, and Promotion Category — supporting ad hoc analysis and customer-level investigation.
 
-        thus, more customers have travel type 'Business'.
+# Snapshot
+<img width="1920" height="1020" alt="Image" src="https://github.com/user-attachments/assets/6c23ef7b-bf5e-4563-8668-e67be230c7eb" />
